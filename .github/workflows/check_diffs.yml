@@ -42,7 +42,7 @@ jobs:
   # to only run tests/lints for the affected packages, improving CI efficiency
   build:
     name: "Detect Changes & Set Matrix"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci-ignore') }}
     steps:
       - name: "📋 Checkout Code"
@@ -153,7 +153,7 @@ jobs:
         # note different variable for extended test dirs
         job-configs: ${{ fromJson(needs.build.outputs.extended-tests) }}
       fail-fast: false
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     defaults:
       run:
@@ -192,7 +192,7 @@ jobs:
   # Verify _release.yml dropdown options stay in sync with package directories
   check-release-options:
     name: "Validate Release Options"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
       - name: "🐍 Setup Python 3.11"
@@ -220,7 +220,7 @@ jobs:
       ]
     if: |
       always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       JOBS_JSON: ${{ toJSON(needs) }}
       RESULTS_JSON: ${{ toJSON(needs.*.result) }}

@@ -79,7 +79,7 @@ jobs:
     # Defend against forks running scheduled jobs, but allow manual runs from forks
     if: github.repository_owner == 'langchain-ai' || github.event_name != 'schedule'
 
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     name: "📋 Compute Test Matrix"
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
@@ -153,7 +153,7 @@ jobs:
   integration-tests:
     if: github.repository_owner == 'langchain-ai' || github.event_name != 'schedule'
     name: "🐍 Python ${{ matrix.python-version }}: ${{ matrix.working-directory }}"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Scopes LangSmith tracing credentials (and any other env-scoped secrets)
     environment: "Scheduled testing"
     needs: [compute-matrix]
@@ -357,7 +357,7 @@ jobs:
     if: github.repository_owner == 'langchain-ai' || github.event_name != 'schedule'
 
     name: "🐍 Python ${{ matrix.python-version }}: ${{ matrix.package.path }}"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [compute-matrix]
     timeout-minutes: 30
     strategy:

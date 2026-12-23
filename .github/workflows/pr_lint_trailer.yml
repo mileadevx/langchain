@@ -13,7 +13,7 @@ jobs:
   trailer-check:
     if: github.repository_owner == 'langchain-ai'
     name: "validate squash-merge has no banned trailers"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Serialize per-PR. Rapid `edited`/`synchronize` events on a PR open can
     # otherwise produce two concurrent runs that both observe "no existing
     # sticky" and both call `createComment`, leaving a duplicate failure
